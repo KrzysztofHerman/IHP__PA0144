@@ -1,0 +1,9 @@
+EM_50line_input -> works
+EM_50line_output -> works
+EM_c_gnd_base -> works 350 fF
+EM_c_gnd_rf_ground -> works but gives negativ value
+EM_c_in -> works but misses value
+EM_core_with_Cbyp
+EM_c_out_130f -> wrong value
+EM_l_in_68p -> works values ok
+EM_l_out_110p -> 

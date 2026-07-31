@@ -1,0 +1,53 @@
+* Qucs 25.2.0  /home/herman/QucsWorkspace/PA0144_prj/harmonic_balance.sch
+.SUBCKT PA0144 _net0 _net1 _net2 _net3 _net4 
+XC2 Vb _net5 cap_cmim             w=8.1u l=8.1u m=1 mm_ok=1
+XC6 _net0 _net1 cap_cmim             w=14.08u l=14.08u m=1 mm_ok=1
+XQ1 _net6 Vb _net7 sub! npn13G2             Nx=10 mm_ok=1
+XC1 _net8 _net1 cap_cmim             w=18.19u l=18.2u m=1 mm_ok=1
+XR3 _net8 _net1 sub! rhigh w=5u l=18.12u b=0 m=1 mm_ok=1
+XR4 Vb _net5 sub! rppd w=3.0u l=11.29u b=0 m=1 mm_ok=1
+XR2 _net8 _net4 sub! rppd w=2.5u l=22.86u b=0 m=1 mm_ok=1
+LQ2 _net6 _net_LQ2 L='110.2P'
+RLQ2 _net_LQ2 _net0 R='8*atan(1)*(110.2P)*(100MEG)/(13)'
+XC_out _net3 _net6 cap_cmim             w=9.26u l=9.26u m=1 mm_ok=1
+XC4 _net0 _net1 cap_cmim             w=18.2u l=18.2u m=1 mm_ok=1
+XC7 _net0 _net1 cap_cmim             w=14.08u l=14.08u m=1 mm_ok=1
+LQ3 _net1 _net_LQ3 L='5P'
+RLQ3 _net_LQ3 _net7 R='8*atan(1)*(5P)*(100MEG)/(3)'
+XR5 _net1 sub! ptap1 R=262.847Ohm w=0.78u l=0.78u
+XR6 _net1 sub! ptap1 R=262.847Ohm w=0.78u l=0.78u
+XR7 _net1 sub! ptap1 R=262.847Ohm w=0.78u l=0.78u
+XR8 _net1 sub! ptap1 R=262.847Ohm w=0.78u l=0.78u
+XR9 _net1 sub! ptap1 R=262.847Ohm w=0.78u l=0.78u
+XR10 _net1 sub! ptap1 R=262.847Ohm w=0.78u l=0.78u
+XR11 _net1 sub! ptap1 R=262.847Ohm w=0.78u l=0.78u
+XR12 _net1 sub! ptap1 R=262.847Ohm w=0.78u l=0.78u
+XR13 _net1 sub! ptap1 R=262.847Ohm w=0.78u l=0.78u
+XR14 _net1 sub! ptap1 R=262.847Ohm w=0.78u l=0.78u
+XC_in _net5 _net2 cap_cmim             w=13.6u l=13.6u m=1 mm_ok=1
+LQ1 _net8 _net_LQ1 L='68P'
+RLQ1 _net_LQ1 _net5 R='8*atan(1)*(68P)*(100MEG)/(9.3)'
+.ENDS
+.LIB /home/herman/IHP-Open-PDK/ihp-sg13g2/libs.tech/xyce/models/cornerHBT.lib hbt_typ
+.LIB /home/herman/IHP-Open-PDK/ihp-sg13g2/libs.tech/xyce/models/cornerRES.lib res_typ
+.LIB /home/herman/IHP-Open-PDK/ihp-sg13g2/libs.tech/xyce/models/cornerCAP.lib cap_typ
+
+.PARAM y = 0.0051
+VPr2 _net0 Vin DC 0
+VPr3 _net1 Vout DC 0
+R3 _net2 _net0  50 tc1=0.0 tc2=0.0 
+V1 Vcc 0 DC 1.65
+XSUB1 Vcc 0 Vin _net1 _net3 PA0144
+
+V2 _net3 0 DC 2.6
+R2 0 Vout  50 tc1=0.0 tc2=0.0 
+I1 0 _net2  DC 0 SIN(0 {Y} 60E9 0 0 0) AC {Y} ACPHASE 0
+*.step DEC y 0.02 0.02 10
+.options hbint numfreq=5 STARTUPPERIODS=2
+.HB 60G
+*.PRINT HB Y V(Vout)
+*.PRINT HB FORMAT=CSV FILE=vin.csv Y V(Vin) 
+*.PRINT HB FORMAT=CSV FILE=vout.csv Y V(Vout) 
+*.PRINT HB FORMAT=CSV FILE=Iin.csv Y I(Vpr2) 
+*.PRINT HB FORMAT=CSV FILE=Iout.csv Y I(Vpr3) 
+.END
